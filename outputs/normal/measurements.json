@@ -1,0 +1,485 @@
+{
+  "algorithms": {
+    "beat_detection_and_rr": {
+      "limitations": "Assumes regular or mildly variable sinus rhythm; polymorphic arrhythmias or severe noise require dedicated beat classifiers.",
+      "method": "Multi-lead 12-channel spatial derivative energy (45 ms moving average) peak detection with 260 ms refractory period and spatial-RMS anchor refinement."
+    },
+    "frontal_qrs_axis": {
+      "limitations": "Reflects net frontal-plane QRS integral; biphasic or low-voltage complexes increase angular uncertainty.",
+      "method": "Net area-weighted frontal vector angle atan2(2/sqrt(3) * sum(aVF), sum(I)) computed across independently delineated QRS complexes."
+    },
+    "limb_lead_residuals": {
+      "limitations": "Proves strict mathematical algebraic consistency of limb leads; does NOT prove physiological or clinical accuracy.",
+      "method": "Sample-wise maximum absolute deviation for Einthoven (II - I - III) and Goldberger (aVR + (I+II)/2, aVL - (I-III)/2, aVF - (II+III)/2, aVR+aVL+aVF)."
+    },
+    "p_wave_and_pr": {
+      "limitations": "At very high heart rates where T and P waves approach fusion, automated P-onset separation requires human review.",
+      "method": "Pre-QRS window search in Lead II referenced to local quietest baseline; P onset located by backward walk to spatial-RMS and Lead II baseline return."
+    },
+    "precordial_r_progression": {
+      "limitations": "Quantitative R/S ratios verify progression trend but do not replace visual assessment of transition morphology.",
+      "method": "Independent peak positive R and peak negative S amplitude extraction per precordial lead (V1-V6) inside delineated [QRS_on, QRS_off]."
+    },
+    "qrs_onset_offset_duration": {
+      "limitations": "Smoothly tapered wave edges can introduce +/-2 to 4 ms threshold sensitivity; marked ST elevation or noise can shift J-point localization.",
+      "method": "Global 12-lead spatial RMS voltage and spatial velocity (dV/dt) core identification; backward walk from first active depolarization lobe to onset and forward walk from last active lobe to sustained low-velocity J-point."
+    },
+    "qt_and_qtc": {
+      "limitations": "T-wave offset is sensitive to low-amplitude tail thresholds; Bazett overcorrects at high heart rates relative to Fridericia.",
+      "method": "Global 12-lead spatial-RMS T-wave peak detection followed by forward walk to baseline return (primary) alongside Lepeschkin steepest-descent tangent intersection (reference). Computes both Bazett (QT/sqrt(RR)) and Fridericia (QT/RR^(1/3)) explicitly."
+    }
+  },
+  "annotated_evidence": {
+    "lead_ii_beat": {
+      "p_peak_mv": 0.13068716251675,
+      "p_peak_time_s": 1.174,
+      "r_peak_mv": 1.39909217666,
+      "r_peak_time_s": 1.331
+    },
+    "rhythm_beat": {
+      "p_onset_s": 2.736,
+      "qrs_offset_s": 2.981,
+      "qrs_onset_s": 2.891,
+      "t_offset_s": 3.268
+    },
+    "rr_pair": [
+      5.332,
+      6.132
+    ],
+    "v1_beat": {
+      "r_mv": 0.2177,
+      "r_peak_time_s": 5.306,
+      "r_to_s": 0.174,
+      "s_mv": 1.2497
+    },
+    "v5_beat": {
+      "r_mv": 1.167,
+      "r_peak_time_s": 7.728,
+      "r_to_s": 6.994,
+      "s_mv": 0.1669
+    }
+  },
+  "automated_numerical_status": "PASS",
+  "boundary_alignment": {
+    "beats_per_column_exact": 3.125,
+    "boundaries_s": [
+      0.0,
+      2.5,
+      5.0,
+      7.5,
+      10.0
+    ],
+    "boundary_details": [
+      {
+        "cycle_phase_ms": 468.0,
+        "isoelectric": false,
+        "kind": "outer_edge",
+        "spatial_rms_mv": 0.269999,
+        "time_s": 0.0
+      },
+      {
+        "cycle_phase_ms": 568.0,
+        "isoelectric": true,
+        "kind": "internal_column_join",
+        "spatial_rms_mv": 0.0,
+        "time_s": 2.5
+      },
+      {
+        "cycle_phase_ms": 668.0,
+        "isoelectric": true,
+        "kind": "internal_column_join",
+        "spatial_rms_mv": 0.0,
+        "time_s": 5.0
+      },
+      {
+        "cycle_phase_ms": 768.0,
+        "isoelectric": true,
+        "kind": "internal_column_join",
+        "spatial_rms_mv": 0.0,
+        "time_s": 7.5
+      },
+      {
+        "cycle_phase_ms": 68.0,
+        "isoelectric": false,
+        "kind": "outer_edge",
+        "spatial_rms_mv": 0.04623,
+        "time_s": 10.0
+      }
+    ],
+    "column_duration_s": 2.5,
+    "exact_whole_beats_per_column": false,
+    "internal_joins_all_isoelectric": true,
+    "internal_joins_s": [
+      2.5,
+      5.0,
+      7.5
+    ],
+    "max_internal_join_rms_mv": 0.0,
+    "max_outer_edge_rms_mv": 0.269999,
+    "outer_edges_all_isoelectric": false,
+    "phase_offset_s": 0.332,
+    "policy_note": "Non-commensurate rhythm (3.125 beats per 2.5s column); global phase offset (332.0 ms) places all internal column joins (2.5s, 5.0s, 7.5s) in the isoelectric TP baseline without distorting beat timing, while outer 0s/10s margins reflect fixed 10.0s recording geometry."
+  },
+  "clinical_morphology_status": "HUMAN REVIEW REQUIRED",
+  "engineering_tolerances_note": "Automated numerical tolerances (HR +/-1 bpm, PR +/-10 ms, QRS +/-8 ms, QTc +/-12 ms, limb residuals < 1e-9 mV) are engineering verification bounds for this educational prototype.",
+  "failed_image_checks": [],
+  "failed_signal_checks": [],
+  "image_audit": {
+    "all_passed": true,
+    "checks": {
+      "calibration_pulse": {
+        "measured_height_mv": 1.003,
+        "measured_width_ms": 199.81,
+        "rows_detected": 4,
+        "status": "PASS",
+        "target_height_mv": 1.0,
+        "target_width_ms": 200.0,
+        "tolerance": "+/-10 ms width, +/-0.05 mV height across all 4 rows"
+      },
+      "dpi_metadata": {
+        "measured_x": 300.0,
+        "measured_y": 300.0,
+        "status": "PASS",
+        "target": 300,
+        "unit": "DPI"
+      },
+      "grid_1mm_spacing": {
+        "detected_intervals": {
+          "x": 256,
+          "y": 184
+        },
+        "measured_x_px": 12.0,
+        "measured_y_px": 12.0,
+        "status": "PASS",
+        "target_px": 11.811,
+        "tolerance_px": 0.45,
+        "unit": "px / 1mm"
+      },
+      "grid_5mm_spacing": {
+        "detected_intervals": {
+          "x": 52,
+          "y": 31
+        },
+        "measured_x_px": 59.0,
+        "measured_y_px": 59.0,
+        "status": "PASS",
+        "target_px": 59.055,
+        "tolerance_px": 0.65,
+        "unit": "px / 5mm"
+      },
+      "label_collisions": {
+        "colliding_leads": [],
+        "status": "PASS",
+        "target": "No waveform trace intruding into lead label clearance band"
+      },
+      "lead_layout_4x3_plus_rhythm": {
+        "empty_regions": [],
+        "status": "PASS",
+        "target": "All 12 lead cells + 4 rhythm quarters populated"
+      },
+      "paper_white_background": {
+        "measured_min_rgb": 255.0,
+        "status": "PASS",
+        "target": ">= 250 RGB",
+        "unit": "RGB(0-255)"
+      },
+      "pixel_dimensions": {
+        "measured": [
+          3300,
+          2550
+        ],
+        "status": "PASS",
+        "target": [
+          3300,
+          2550
+        ],
+        "unit": "px"
+      },
+      "trace_clipping": {
+        "bottom_edge_ink_px": 0,
+        "status": "PASS",
+        "target": "0 black waveform pixels touching top/bottom grid edges",
+        "top_edge_ink_px": 0
+      }
+    },
+    "file": "ecg_clean.png",
+    "is_clean_mode": true
+  },
+  "integrity": {
+    "clipping_detected": false,
+    "clipping_leads": [],
+    "continuous": true,
+    "dt_max_jitter_s": 1.2212453270876722e-15,
+    "duration_s": 10.0,
+    "has_nan_or_inf": false,
+    "max_abs_voltage_mv": 1.399092,
+    "max_dv_dt_mv_s": 94.538,
+    "max_step_mv": 0.094538,
+    "missing_leads": [],
+    "ok": true,
+    "sample_count": 10000,
+    "sampling_rate_hz": 1000.0,
+    "synchronized": true
+  },
+  "known_limitations": [
+    "Single fixed-origin 3D cardiac dipole + documented precordial lead projection is an educational biophysical simplification of torso volume conduction.",
+    "Mathematical limb-lead consistency (< 1e-9 mV Einthoven/Goldberger residual) confirms algebraic correctness but does NOT establish clinical validation.",
+    "Bazett and Fridericia QTc formulas diverge away from 60 bpm; both values and physical QT are reported explicitly.",
+    "Subjective waveform aesthetics and educational suitability remain HUMAN REVIEW REQUIRED until reviewed by qualified clinicians."
+  ],
+  "lead_identities": {
+    "augmented_max_residual_mv": 1.0001999228848035e-12,
+    "augmented_sum_max_residual_mv": 1.0001999228848035e-12,
+    "avf_max_residual_mv": 5.000444502911705e-13,
+    "avl_max_residual_mv": 5.000444502911705e-13,
+    "avr_max_residual_mv": 5.000444502911705e-13,
+    "einthoven_max_residual_mv": 1.000088900582341e-12
+  },
+  "metrics": {
+    "augmented_lead_residuals": {
+      "evidence": "aVR=5.000444502911705e-13, aVL=5.000444502911705e-13, aVF=5.000444502911705e-13, sum=1.0001999228848035e-12",
+      "measured": 1.0001999228848035e-12,
+      "method": "max(|aVR+(I+II)/2|, |aVL-(I-III)/2|, |aVF-(II+III)/2|, |aVR+aVL+aVF|)",
+      "name": "Goldberger Augmented Lead Residuals",
+      "status": "PASS",
+      "target": "< 1e-9",
+      "tolerance": "< 1e-9 mV",
+      "unit": "mV"
+    },
+    "einthoven_residual": {
+      "evidence": "Proves algebraic limb-lead consistency only; does not prove physiological accuracy.",
+      "measured": 1.000088900582341e-12,
+      "method": "Sample-wise maximum absolute deviation for Einthoven (II - I - III) and Goldberger (aVR + (I+II)/2, aVL - (I-III)/2, aVF - (II+III)/2, aVR+aVL+aVF).",
+      "name": "Einthoven Law Residual (II - I - III)",
+      "status": "PASS",
+      "target": "< 1e-9",
+      "tolerance": "< 1e-9 mV",
+      "unit": "mV"
+    },
+    "frontal_qrs_axis_deg": {
+      "evidence": "Computed strictly from net QRS integrals in Lead I and scaled Lead aVF.",
+      "measured": 45.66,
+      "method": "Net area-weighted frontal vector angle atan2(2/sqrt(3) * sum(aVF), sum(I)) computed across independently delineated QRS complexes.",
+      "name": "Frontal QRS Electrical Axis",
+      "status": "PASS",
+      "target": 45.0,
+      "tolerance": "+/- 15 deg",
+      "unit": "deg"
+    },
+    "heart_rate_bpm": {
+      "evidence": "Detected 12 interior beats; RR=800.0 ms (std=0.0 ms).",
+      "measured": 75.0,
+      "method": "Multi-lead 12-channel spatial derivative energy (45 ms moving average) peak detection with 260 ms refractory period and spatial-RMS anchor refinement.",
+      "name": "Heart Rate",
+      "status": "PASS",
+      "target": 75.0,
+      "tolerance": "+/- 1.0 bpm",
+      "unit": "bpm"
+    },
+    "lead_synchronization": {
+      "evidence": "dt_max_jitter_s=1.2212453270876722e-15",
+      "measured": true,
+      "method": "Monotonic uniform time-step & equal-length verification across all 12 leads",
+      "name": "12-Lead Timebase Synchronization",
+      "status": "PASS",
+      "target": "Identical length & uniform dt",
+      "tolerance": "dt jitter <= 1%",
+      "unit": "boolean"
+    },
+    "numerical_stability": {
+      "evidence": "sample_count=10000, sampling_rate_hz=1000.0",
+      "measured": "finite",
+      "method": "numpy.isfinite scan over time_s and all 12 leads",
+      "name": "Numerical Stability (No NaN/Inf)",
+      "status": "PASS",
+      "target": "0 NaN/Inf values",
+      "tolerance": "exact",
+      "unit": "boolean"
+    },
+    "p_wave_lead_ii": {
+      "evidence": "median_p_ii_peak_mv=0.1307",
+      "measured": "upright (100% associated, peak 0.1307 mV)",
+      "method": "Pre-QRS window search in Lead II referenced to local quietest baseline; P onset located by backward walk to spatial-RMS and Lead II baseline return.",
+      "name": "Lead II P-Wave Polarity & 1:1 Association",
+      "status": "PASS",
+      "target": "upright before every QRS (ratio >= 0.95)",
+      "tolerance": "upright, >= 95% 1:1 association",
+      "unit": "mV / ratio"
+    },
+    "pr_interval_ms": {
+      "evidence": "Measured from independent Lead II / spatial-RMS P onset to multi-lead QRS onset.",
+      "measured": 155.0,
+      "method": "Pre-QRS window search in Lead II referenced to local quietest baseline; P onset located by backward walk to spatial-RMS and Lead II baseline return.",
+      "name": "PR Interval",
+      "status": "PASS",
+      "target": 160.0,
+      "tolerance": "+/- 10 ms",
+      "unit": "ms"
+    },
+    "precordial_r_progression": {
+      "evidence": "V1 R/S=0.174, V3 R/S=1.113, V5 R/S=6.994",
+      "measured": {
+        "V1": 0.2177,
+        "V2": 0.3242,
+        "V3": 0.4846,
+        "V4": 0.9261,
+        "V5": 1.167,
+        "V6": 1.2285
+      },
+      "method": "Independent peak positive R and peak negative S amplitude extraction per precordial lead (V1-V6) inside delineated [QRS_on, QRS_off].",
+      "name": "Precordial R-Wave Progression (V1 -> V6)",
+      "status": "PASS",
+      "target": "V1 R/S < 1.0, V5 R/S > 1.5, V6 R > V1 R",
+      "tolerance": "monotonic transition V1->V5/V6",
+      "unit": "mV"
+    },
+    "qrs_duration_ms": {
+      "evidence": "std=0.0 ms; Lead II R peak=1.3991 mV.",
+      "measured": 90.0,
+      "method": "Global 12-lead spatial RMS voltage and spatial velocity (dV/dt) core identification; backward walk from first active depolarization lobe to onset and forward walk from last active lobe to sustained low-velocity J-point.",
+      "name": "QRS Duration",
+      "status": "PASS",
+      "target": 90.0,
+      "tolerance": "+/- 8 ms",
+      "unit": "ms"
+    },
+    "qt_interval_ms": {
+      "evidence": "Lepeschkin tangent-intersection reference QT=368.497 ms.",
+      "measured": 377.0,
+      "method": "Global 12-lead spatial-RMS T-wave peak detection followed by forward walk to baseline return (primary) alongside Lepeschkin steepest-descent tangent intersection (reference). Computes both Bazett (QT/sqrt(RR)) and Fridericia (QT/RR^(1/3)) explicitly.",
+      "name": "Physical QT Interval (Uncorrected)",
+      "status": "PASS",
+      "target": 375.66,
+      "tolerance": "+/- 12 ms",
+      "unit": "ms"
+    },
+    "qtc_bazett_ms": {
+      "evidence": "Selected preset correction method: bazett.",
+      "measured": 421.499,
+      "method": "Bazett correction computed from independently measured QT and RR",
+      "name": "QTc (Bazett: QT / sqrt(RR))",
+      "status": "PASS",
+      "target": 420.0,
+      "tolerance": "+/- 12 ms",
+      "unit": "ms"
+    },
+    "qtc_fridericia_ms": {
+      "evidence": "Selected preset correction method: bazett.",
+      "measured": 406.111,
+      "method": "Fridericia cube-root correction computed from independently measured QT and RR",
+      "name": "QTc (Fridericia: QT / RR^(1/3))",
+      "status": "PASS",
+      "target": "informational (Bazett selected)",
+      "tolerance": "informational",
+      "unit": "ms"
+    },
+    "rr_interval_ms": {
+      "evidence": "rr_std_ms=0.0",
+      "measured": 800.0,
+      "method": "Median interval between consecutive multi-lead spatial-RMS QRS anchors",
+      "name": "RR Interval",
+      "status": "PASS",
+      "target": 800.0,
+      "tolerance": "+/- 10 ms",
+      "unit": "ms"
+    },
+    "signal_clipping": {
+      "evidence": "max_abs_voltage_mv=1.399092",
+      "measured": "none",
+      "method": "Flat-rail run-length & lane amplitude ceiling scan across all 12 leads",
+      "name": "Waveform Clipping Check",
+      "status": "PASS",
+      "target": "No rail saturation or lane overflow (> 2.3 mV)",
+      "tolerance": "<= 2.3 mV, < 8 flat rail samples",
+      "unit": "mV"
+    },
+    "signal_continuity": {
+      "evidence": "max_step_mv=0.094538",
+      "measured": 94.538,
+      "method": "Sample-to-sample first-difference continuity check across all 12 leads",
+      "name": "Signal Continuity (No Step Discontinuities)",
+      "status": "PASS",
+      "target": "max_step < 0.25 mV & max |dV/dt| < 350 mV/s",
+      "tolerance": "< 350 mV/s",
+      "unit": "mV/s"
+    }
+  },
+  "morphology_review_checklist": [
+    {
+      "criterion": "Overall textbook visual realism of P-QRS-T contour across all 12 leads",
+      "id": "MORPH-01",
+      "rationale": "Subjective clinical morphology and educational fidelity cannot be certified by automated numerical interval/amplitude checks alone; requires qualified clinician / ECG educator review.",
+      "status": "HUMAN REVIEW REQUIRED"
+    },
+    {
+      "criterion": "Natural asymmetric T-wave contour (gradual upslope, steeper downslope) without artificial Gaussian appearance",
+      "id": "MORPH-02",
+      "rationale": "Subjective clinical morphology and educational fidelity cannot be certified by automated numerical interval/amplitude checks alone; requires qualified clinician / ECG educator review.",
+      "status": "HUMAN REVIEW REQUIRED"
+    },
+    {
+      "criterion": "Physiological precordial R-wave progression and V3-V4 transition appearance",
+      "id": "MORPH-03",
+      "rationale": "Subjective clinical morphology and educational fidelity cannot be certified by automated numerical interval/amplitude checks alone; requires qualified clinician / ECG educator review.",
+      "status": "HUMAN REVIEW REQUIRED"
+    },
+    {
+      "criterion": "Appropriate limb-lead polarity concordance (upright I/II/aVF, inverted aVR)",
+      "id": "MORPH-04",
+      "rationale": "Subjective clinical morphology and educational fidelity cannot be certified by automated numerical interval/amplitude checks alone; requires qualified clinician / ECG educator review.",
+      "status": "HUMAN REVIEW REQUIRED"
+    }
+  ],
+  "pattern_id": "normal-sinus",
+  "qt_correction_selected": "bazett",
+  "summary": {
+    "analyzed_beat_count": 12,
+    "frontal_qrs_axis_deg": 45.66,
+    "heart_rate_bpm": 75.0,
+    "lead_ii_r_mv": 1.3991,
+    "p_ii_peak_mv": 0.1307,
+    "p_polarity_lead_ii": "upright",
+    "p_to_qrs_association_ratio": 1.0,
+    "pr_interval_ms": 155.0,
+    "precordial_r_progression": {
+      "V1": {
+        "r_mv": 0.2177,
+        "r_to_s": 0.174,
+        "s_mv": 1.2497
+      },
+      "V2": {
+        "r_mv": 0.3242,
+        "r_to_s": 0.289,
+        "s_mv": 1.122
+      },
+      "V3": {
+        "r_mv": 0.4846,
+        "r_to_s": 1.113,
+        "s_mv": 0.4354
+      },
+      "V4": {
+        "r_mv": 0.9261,
+        "r_to_s": 4.491,
+        "s_mv": 0.2062
+      },
+      "V5": {
+        "r_mv": 1.167,
+        "r_to_s": 6.994,
+        "s_mv": 0.1669
+      },
+      "V6": {
+        "r_mv": 1.2285,
+        "r_to_s": 10.169,
+        "s_mv": 0.1208
+      }
+    },
+    "qrs_duration_ms": 90.0,
+    "qrs_duration_std_ms": 0.0,
+    "qt_interval_ms": 377.0,
+    "qt_tangent_reference_ms": 368.497,
+    "qtc_bazett_ms": 421.499,
+    "qtc_fridericia_ms": 406.111,
+    "rr_interval_ms": 800.0,
+    "rr_std_ms": 0.0
+  }
+}

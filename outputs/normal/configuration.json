@@ -1,0 +1,342 @@
+{
+  "boundary_alignment": {
+    "beats_per_column_exact": 3.125,
+    "boundaries_s": [
+      0.0,
+      2.5,
+      5.0,
+      7.5,
+      10.0
+    ],
+    "boundary_details": [
+      {
+        "cycle_phase_ms": 468.0,
+        "isoelectric": false,
+        "kind": "outer_edge",
+        "spatial_rms_mv": 0.269999,
+        "time_s": 0.0
+      },
+      {
+        "cycle_phase_ms": 568.0,
+        "isoelectric": true,
+        "kind": "internal_column_join",
+        "spatial_rms_mv": 0.0,
+        "time_s": 2.5
+      },
+      {
+        "cycle_phase_ms": 668.0,
+        "isoelectric": true,
+        "kind": "internal_column_join",
+        "spatial_rms_mv": 0.0,
+        "time_s": 5.0
+      },
+      {
+        "cycle_phase_ms": 768.0,
+        "isoelectric": true,
+        "kind": "internal_column_join",
+        "spatial_rms_mv": 0.0,
+        "time_s": 7.5
+      },
+      {
+        "cycle_phase_ms": 68.0,
+        "isoelectric": false,
+        "kind": "outer_edge",
+        "spatial_rms_mv": 0.04623,
+        "time_s": 10.0
+      }
+    ],
+    "column_duration_s": 2.5,
+    "exact_whole_beats_per_column": false,
+    "internal_joins_all_isoelectric": true,
+    "internal_joins_s": [
+      2.5,
+      5.0,
+      7.5
+    ],
+    "max_internal_join_rms_mv": 0.0,
+    "max_outer_edge_rms_mv": 0.269999,
+    "outer_edges_all_isoelectric": false,
+    "phase_offset_s": 0.332,
+    "policy_note": "Non-commensurate rhythm (3.125 beats per 2.5s column); global phase offset (332.0 ms) places all internal column joins (2.5s, 5.0s, 7.5s) in the isoelectric TP baseline without distorting beat timing, while outer 0s/10s margins reflect fixed 10.0s recording geometry."
+  },
+  "configuration": {
+    "advanced": {
+      "noise_rms_mv": 0.0,
+      "p_amplitude_mv": 0.16,
+      "p_axis_deg": 55.0,
+      "p_duration_ms": 90.0,
+      "qrs_amplitude_scale": 1.0,
+      "respiratory_amp_mod": 0.0,
+      "rr_variability_ms": 0.0,
+      "st_axis_deg": 45.0,
+      "st_displacement_mv": 0.0,
+      "st_z_mv": 0.0,
+      "t_amplitude_mv": 0.34,
+      "t_asymmetry_alpha": 3.6,
+      "t_asymmetry_beta": 2.0,
+      "t_axis_deg": 44.0,
+      "t_onset_fraction_of_jt": 0.25,
+      "t_z_amplitude_mv": 0.22,
+      "terminal_vector_amplitude_mv": 0.14,
+      "terminal_vector_angle_deg": -152.0,
+      "terminal_z_amplitude_mv": -0.12,
+      "variability_enabled": false
+    },
+    "duration_s": 10.0,
+    "electrical_axis_deg": 45.0,
+    "heart_rate_bpm": 75.0,
+    "p_components": [
+      {
+        "alpha": 2.4,
+        "beta": 2.4,
+        "end_frac": 0.72,
+        "frontal_amplitude_mv": 0.11,
+        "frontal_angle_deg": 62.0,
+        "name": "right_atrial",
+        "rotates_with_axis": false,
+        "start_frac": 0.0,
+        "z_amplitude_mv": 0.06
+      },
+      {
+        "alpha": 2.4,
+        "beta": 2.4,
+        "end_frac": 1.0,
+        "frontal_amplitude_mv": 0.085,
+        "frontal_angle_deg": 44.0,
+        "name": "left_atrial",
+        "rotates_with_axis": false,
+        "start_frac": 0.28,
+        "z_amplitude_mv": -0.045
+      }
+    ],
+    "pattern_id": "normal-sinus",
+    "pr_interval_ms": 160.0,
+    "preset_reference_axis_deg": 45.0,
+    "qrs_components": [
+      {
+        "alpha": 1.9,
+        "beta": 2.2,
+        "end_frac": 0.3,
+        "frontal_amplitude_mv": 0.14,
+        "frontal_angle_deg": -125.0,
+        "name": "septal_initial",
+        "rotates_with_axis": true,
+        "start_frac": 0.0,
+        "z_amplitude_mv": 0.18
+      },
+      {
+        "alpha": 2.1,
+        "beta": 2.2,
+        "end_frac": 0.58,
+        "frontal_amplitude_mv": 0.6,
+        "frontal_angle_deg": 38.0,
+        "name": "early_apical_lv",
+        "rotates_with_axis": true,
+        "start_frac": 0.12,
+        "z_amplitude_mv": 0.36
+      },
+      {
+        "alpha": 2.1,
+        "beta": 2.2,
+        "end_frac": 0.8,
+        "frontal_amplitude_mv": 1.12,
+        "frontal_angle_deg": 48.0,
+        "name": "main_lv_freewall",
+        "rotates_with_axis": true,
+        "start_frac": 0.2,
+        "z_amplitude_mv": -0.96
+      },
+      {
+        "alpha": 2.0,
+        "beta": 2.2,
+        "end_frac": 1.0,
+        "frontal_amplitude_mv": 0.14,
+        "frontal_angle_deg": -152.0,
+        "name": "terminal_main",
+        "rotates_with_axis": true,
+        "start_frac": 0.62,
+        "z_amplitude_mv": -0.12
+      }
+    ],
+    "qrs_duration_ms": 90.0,
+    "qt_correction": "bazett",
+    "qtc_ms": 420.0,
+    "sampling_rate_hz": 1000,
+    "seed": 42
+  },
+  "cycle_budget_ms": {
+    "active_cycle_ms": 535.6594202199647,
+    "jt_ms": 285.65942021996466,
+    "p_duration_ms": 90.0,
+    "pr_segment_ms": 70.0,
+    "qrs_duration_ms": 90.0,
+    "qt_ms": 375.65942021996466,
+    "rr_ms": 800.0,
+    "tp_segment_ms": 264.34057978003534
+  },
+  "generator_ground_truth_landmarks": [
+    {
+      "beat_index": 0,
+      "cycle_start_s": 0.332,
+      "p_offset_s": 0.422,
+      "p_onset_s": 0.332,
+      "p_peak_s": 0.3806,
+      "qrs_offset_s": 0.582,
+      "qrs_onset_s": 0.492,
+      "rr_s": 0.8,
+      "t_offset_s": 0.867659,
+      "t_onset_s": 0.653415,
+      "t_peak_s": 0.791144
+    },
+    {
+      "beat_index": 1,
+      "cycle_start_s": 1.132,
+      "p_offset_s": 1.222,
+      "p_onset_s": 1.132,
+      "p_peak_s": 1.1806,
+      "qrs_offset_s": 1.382,
+      "qrs_onset_s": 1.292,
+      "rr_s": 0.8,
+      "t_offset_s": 1.667659,
+      "t_onset_s": 1.453415,
+      "t_peak_s": 1.591144
+    },
+    {
+      "beat_index": 2,
+      "cycle_start_s": 1.932,
+      "p_offset_s": 2.022,
+      "p_onset_s": 1.932,
+      "p_peak_s": 1.9806,
+      "qrs_offset_s": 2.182,
+      "qrs_onset_s": 2.092,
+      "rr_s": 0.8,
+      "t_offset_s": 2.467659,
+      "t_onset_s": 2.253415,
+      "t_peak_s": 2.391144
+    },
+    {
+      "beat_index": 3,
+      "cycle_start_s": 2.732,
+      "p_offset_s": 2.822,
+      "p_onset_s": 2.732,
+      "p_peak_s": 2.7806,
+      "qrs_offset_s": 2.982,
+      "qrs_onset_s": 2.892,
+      "rr_s": 0.8,
+      "t_offset_s": 3.267659,
+      "t_onset_s": 3.053415,
+      "t_peak_s": 3.191144
+    },
+    {
+      "beat_index": 4,
+      "cycle_start_s": 3.532,
+      "p_offset_s": 3.622,
+      "p_onset_s": 3.532,
+      "p_peak_s": 3.5806,
+      "qrs_offset_s": 3.782,
+      "qrs_onset_s": 3.692,
+      "rr_s": 0.8,
+      "t_offset_s": 4.067659,
+      "t_onset_s": 3.853415,
+      "t_peak_s": 3.991144
+    },
+    {
+      "beat_index": 5,
+      "cycle_start_s": 4.332,
+      "p_offset_s": 4.422,
+      "p_onset_s": 4.332,
+      "p_peak_s": 4.3806,
+      "qrs_offset_s": 4.582,
+      "qrs_onset_s": 4.492,
+      "rr_s": 0.8,
+      "t_offset_s": 4.867659,
+      "t_onset_s": 4.653415,
+      "t_peak_s": 4.791144
+    },
+    {
+      "beat_index": 6,
+      "cycle_start_s": 5.132,
+      "p_offset_s": 5.222,
+      "p_onset_s": 5.132,
+      "p_peak_s": 5.1806,
+      "qrs_offset_s": 5.382,
+      "qrs_onset_s": 5.292,
+      "rr_s": 0.8,
+      "t_offset_s": 5.667659,
+      "t_onset_s": 5.453415,
+      "t_peak_s": 5.591144
+    },
+    {
+      "beat_index": 7,
+      "cycle_start_s": 5.932,
+      "p_offset_s": 6.022,
+      "p_onset_s": 5.932,
+      "p_peak_s": 5.9806,
+      "qrs_offset_s": 6.182,
+      "qrs_onset_s": 6.092,
+      "rr_s": 0.8,
+      "t_offset_s": 6.467659,
+      "t_onset_s": 6.253415,
+      "t_peak_s": 6.391144
+    },
+    {
+      "beat_index": 8,
+      "cycle_start_s": 6.732,
+      "p_offset_s": 6.822,
+      "p_onset_s": 6.732,
+      "p_peak_s": 6.7806,
+      "qrs_offset_s": 6.982,
+      "qrs_onset_s": 6.892,
+      "rr_s": 0.8,
+      "t_offset_s": 7.267659,
+      "t_onset_s": 7.053415,
+      "t_peak_s": 7.191144
+    },
+    {
+      "beat_index": 9,
+      "cycle_start_s": 7.532,
+      "p_offset_s": 7.622,
+      "p_onset_s": 7.532,
+      "p_peak_s": 7.5806,
+      "qrs_offset_s": 7.782,
+      "qrs_onset_s": 7.692,
+      "rr_s": 0.8,
+      "t_offset_s": 8.067659,
+      "t_onset_s": 7.853415,
+      "t_peak_s": 7.991144
+    },
+    {
+      "beat_index": 10,
+      "cycle_start_s": 8.332,
+      "p_offset_s": 8.422,
+      "p_onset_s": 8.332,
+      "p_peak_s": 8.3806,
+      "qrs_offset_s": 8.582,
+      "qrs_onset_s": 8.492,
+      "rr_s": 0.8,
+      "t_offset_s": 8.867659,
+      "t_onset_s": 8.653415,
+      "t_peak_s": 8.791144
+    },
+    {
+      "beat_index": 11,
+      "cycle_start_s": 9.132,
+      "p_offset_s": 9.222,
+      "p_onset_s": 9.132,
+      "p_peak_s": 9.1806,
+      "qrs_offset_s": 9.382,
+      "qrs_onset_s": 9.292,
+      "rr_s": 0.8,
+      "t_offset_s": 9.667659,
+      "t_onset_s": 9.453415,
+      "t_peak_s": 9.591144
+    }
+  ],
+  "schema_version": "1.0.0",
+  "software_version": "0.1.0",
+  "units": {
+    "sampling_rate": "Hz",
+    "time": "seconds",
+    "voltage": "millivolts"
+  }
+}

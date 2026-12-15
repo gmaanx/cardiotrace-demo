@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cardiotrace-demo"
+version = "0.1.0"
+description = "Deterministic, parameter-driven 12-lead ECG simulation, calibrated textbook rendering, and independent validation prototype (public demonstration edition)."
+readme = "README.md"
+requires-python = ">=3.11"
+# Source code license intentionally left unspecified pending explicit repository owner decision.
+dependencies = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "matplotlib==3.11.2",
+    "pillow==13.0.0",
+    "pydantic==2.14.4",
+    "fastapi==0.168.1",
+    "uvicorn==0.57.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.29.0",
+    "playwright==1.66.0",
+]
+
+[project.scripts]
+cardiotrace = "cardiotrace.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cardiotrace*", "backend*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

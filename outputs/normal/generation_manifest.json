@@ -1,0 +1,187 @@
+{
+  "automated_numerical_status": "PASS",
+  "clinical_morphology_status": "HUMAN REVIEW REQUIRED",
+  "configuration": {
+    "advanced": {
+      "noise_rms_mv": 0.0,
+      "p_amplitude_mv": 0.16,
+      "p_axis_deg": 55.0,
+      "p_duration_ms": 90.0,
+      "qrs_amplitude_scale": 1.0,
+      "respiratory_amp_mod": 0.0,
+      "rr_variability_ms": 0.0,
+      "st_axis_deg": 45.0,
+      "st_displacement_mv": 0.0,
+      "st_z_mv": 0.0,
+      "t_amplitude_mv": 0.34,
+      "t_asymmetry_alpha": 3.6,
+      "t_asymmetry_beta": 2.0,
+      "t_axis_deg": 44.0,
+      "t_onset_fraction_of_jt": 0.25,
+      "t_z_amplitude_mv": 0.22,
+      "terminal_vector_amplitude_mv": 0.14,
+      "terminal_vector_angle_deg": -152.0,
+      "terminal_z_amplitude_mv": -0.12,
+      "variability_enabled": false
+    },
+    "duration_s": 10.0,
+    "electrical_axis_deg": 45.0,
+    "heart_rate_bpm": 75.0,
+    "p_components": [
+      {
+        "alpha": 2.4,
+        "beta": 2.4,
+        "end_frac": 0.72,
+        "frontal_amplitude_mv": 0.11,
+        "frontal_angle_deg": 62.0,
+        "name": "right_atrial",
+        "rotates_with_axis": false,
+        "start_frac": 0.0,
+        "z_amplitude_mv": 0.06
+      },
+      {
+        "alpha": 2.4,
+        "beta": 2.4,
+        "end_frac": 1.0,
+        "frontal_amplitude_mv": 0.085,
+        "frontal_angle_deg": 44.0,
+        "name": "left_atrial",
+        "rotates_with_axis": false,
+        "start_frac": 0.28,
+        "z_amplitude_mv": -0.045
+      }
+    ],
+    "pattern_id": "normal-sinus",
+    "pr_interval_ms": 160.0,
+    "preset_reference_axis_deg": 45.0,
+    "qrs_components": [
+      {
+        "alpha": 1.9,
+        "beta": 2.2,
+        "end_frac": 0.3,
+        "frontal_amplitude_mv": 0.14,
+        "frontal_angle_deg": -125.0,
+        "name": "septal_initial",
+        "rotates_with_axis": true,
+        "start_frac": 0.0,
+        "z_amplitude_mv": 0.18
+      },
+      {
+        "alpha": 2.1,
+        "beta": 2.2,
+        "end_frac": 0.58,
+        "frontal_amplitude_mv": 0.6,
+        "frontal_angle_deg": 38.0,
+        "name": "early_apical_lv",
+        "rotates_with_axis": true,
+        "start_frac": 0.12,
+        "z_amplitude_mv": 0.36
+      },
+      {
+        "alpha": 2.1,
+        "beta": 2.2,
+        "end_frac": 0.8,
+        "frontal_amplitude_mv": 1.12,
+        "frontal_angle_deg": 48.0,
+        "name": "main_lv_freewall",
+        "rotates_with_axis": true,
+        "start_frac": 0.2,
+        "z_amplitude_mv": -0.96
+      },
+      {
+        "alpha": 2.0,
+        "beta": 2.2,
+        "end_frac": 1.0,
+        "frontal_amplitude_mv": 0.14,
+        "frontal_angle_deg": -152.0,
+        "name": "terminal_main",
+        "rotates_with_axis": true,
+        "start_frac": 0.62,
+        "z_amplitude_mv": -0.12
+      }
+    ],
+    "qrs_duration_ms": 90.0,
+    "qt_correction": "bazett",
+    "qtc_ms": 420.0,
+    "sampling_rate_hz": 1000,
+    "seed": 42
+  },
+  "duration_s": 10.0,
+  "educational_disclaimer": "Educational research prototype only. Not a clinical diagnostic device and not clinically validated.",
+  "generated_at_utc": "2026-12-15T07:46:36.963442+00:00",
+  "manifest_version": "1.0.0",
+  "page_geometry": {
+    "cal_pulse_height_mm": 10.0,
+    "cal_pulse_start_mm": 2.5,
+    "cal_pulse_width_mm": 5.0,
+    "cal_zone_width_mm": 10.0,
+    "column_duration_s": 2.5,
+    "column_width_mm": 62.5,
+    "dpi": 300,
+    "gain_mm_per_mv": 10.0,
+    "grid_bottom_mm": 10.9,
+    "grid_height_mm": 185.0,
+    "grid_left_mm": 9.7,
+    "grid_width_mm": 260.0,
+    "label_dx_mm": 1.6,
+    "label_dy_mm": 17.8,
+    "layout_rows": [
+      [
+        "I",
+        "aVR",
+        "V1",
+        "V4"
+      ],
+      [
+        "II",
+        "aVL",
+        "V2",
+        "V5"
+      ],
+      [
+        "III",
+        "aVF",
+        "V3",
+        "V6"
+      ]
+    ],
+    "num_columns": 4,
+    "page_height_mm": 215.9,
+    "page_height_px": 2550,
+    "page_width_mm": 279.4,
+    "page_width_px": 3300,
+    "paper_speed_mm_per_s": 25.0,
+    "px_per_mm": 11.811023622047244,
+    "rhythm_duration_s": 10.0,
+    "rhythm_lead": "II",
+    "row_baselines_mm": [
+      155.0,
+      110.0,
+      65.0,
+      20.0
+    ],
+    "trace_start_x_mm": 10.0
+  },
+  "pattern_id": "normal-sinus",
+  "sample_count": 10000,
+  "sampling_rate_hz": 1000,
+  "seed": 42,
+  "sha256_checksums": {
+    "configuration.json": "c2c02f5b76fb6b35feae73eb294c761e1716ef8694744e0907b692944b857f21",
+    "ecg_annotated.png": "2d52e4f522a2091589159f0d5347c851b19543038b69c7ab610fc60400098a46",
+    "ecg_clean.png": "e2edde2872578700d3e89ff5f80d23a36b74a6e2bb006019af293684334e9820",
+    "measurements.json": "87e59e113354ae998c2a788002dc885a059254171d0190495f2813b5e0cac672",
+    "validation_report.md": "669fe55ef6951bcac3ed02e6bf70a6436fed1eef8a7ad5f20b6d9d18dd580726",
+    "waveforms.csv": "7e185c8bcd0e4a09c7c18671ad7757ca1fe5df83d168b48f5567cf93511f117f"
+  },
+  "software": "CardioTrace ECG Simulation Studio",
+  "software_version": "0.1.0",
+  "units": {
+    "gain": "10 mm/mV",
+    "image_dpi": 300,
+    "intervals": "ms",
+    "paper_speed": "25 mm/s",
+    "time": "s",
+    "voltage": "mV"
+  }
+}
